@@ -1,0 +1,34 @@
+
+
+services:
+
+
+  mysql:
+    image: mysql:8.0
+    container_name: academic-mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: academic_management_system
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+
+  fastapi:
+    build: .
+    container_name: academic-api
+
+    ports:
+      - "8000:8000"
+
+
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
